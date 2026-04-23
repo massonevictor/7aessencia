@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no Portainer}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://7aessencia.com.br,https://www.7aessencia.com.br}
+    volumes:
+      - essencia_data:/app/data
+    expose:
+      - "3001"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
+volumes:
+  essencia_data:
