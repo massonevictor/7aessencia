@@ -38,6 +38,15 @@ JWT_SECRET=troque-esta-chave-para-producao
 ALLOWED_ORIGINS=https://7aessencia.com.br,https://www.7aessencia.com.br
 ```
 
+### Porta web no Docker/Portainer
+Por padrão o compose publica em `8080` para evitar conflito com outros serviços do host:
+
+```env
+WEB_PORT=8080
+```
+
+Se precisar, ajuste `WEB_PORT` nas variáveis da stack no Portainer.
+
 ## Build
 ```bash
 npm run build
