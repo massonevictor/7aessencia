@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(node -e \"const s = require\\('node:sqlite'\\); console.log\\('ok'\\)\")",
+      "Bash(node --experimental-sqlite server.js)",
+      "Bash(curl -s http://localhost:3001/api/health)",
+      "Bash(curl -s -X POST http://localhost:3001/api/auth/register -H 'Content-Type: application/json' -d '{\"name\":\"Teste\",\"email\":\"teste@test.com\",\"password\":\"123456\"}')",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:3001/api/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"admin@essencia.com\",\"password\":\"admin123\"}')",
+      "Bash(pkill -f \"node --experimental-sqlite server.js\")",
+      "Read(//tmp/**)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(pkill -f \"experimental-sqlite\")"
+    ]
+  }
+}
